@@ -23,35 +23,35 @@ public class Provider {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	Integer providerId;
+	private Integer providerId;
 	
 	@Column(nullable = false, unique = true)
-	int userId;
+	private int userId;
 	
 	@Column(nullable = false)
-	String specialization; // E.g Cardiology, Pediatrics
+	private String specialization; // E.g Cardiology, Pediatrics
 	
 	@Column(nullable = false)
-	String qualification;
+	private String qualification;
 	
 	@Column(nullable = false)
-	int experienceYears;
+	private int experienceYears;
 	
 	@Column(columnDefinition = "TEXT")
-	String bio;
+	private String bio;
 	
 	@Column(nullable = false)
-	String clinicName;
+	private String clinicName;
 	
 	@Column(name="clinic_address")
-	String clinicAddress;
+	private String clinicAddress;
 	
-	double avgRating = 0.0;
-	Boolean isVerified;
-	Boolean isAvailable = true;
+	private double avgRating = 0.0;
+	private Boolean isVerified;
+	private Boolean isAvailable = true;
 	
 	@Column(nullable = false, updatable = false)
-	LocalDate createdAt;
+	private LocalDate createdAt;
 	
 	// Auto set createdAt
     @PrePersist

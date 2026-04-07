@@ -13,7 +13,7 @@ import com.medibook.entity.Provider;
 @Repository
 public interface ProviderRepository extends JpaRepository<Provider, Integer> {
 
-	Provider findById(int id);
+	Provider findByUserId(int id);
 	
 	List<Provider> findBySpecialization(String specialization);
 	

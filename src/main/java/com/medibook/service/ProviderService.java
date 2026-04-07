@@ -9,23 +9,23 @@ public interface ProviderService {
 
 	ProviderDTO registerProvider(ProviderDTO provider);
 	
-//	Optional<Provider> getProviderById(int id);
+	Optional<ProviderDTO> getProviderById(int id);
 //	
-//	Provider getProviderByUserId(int userId);
+	ProviderDTO getProviderByUserId(int userId);
 //	
-//	List<Provider> getBySpecialization(String specialization);
+	List<ProviderDTO> getBySpecialization(String specialization);
 //	
-//	List<Provider> searchProviders(String );
+//	List<Provider> searchProviders(String );	
 //	
-//	List<Provider> updateProvider(int providerId, Provider provider);
+	ProviderDTO updateProvider(int providerId, ProviderDTO provider);
 //	
-//	void verifyProvider(int probiderId);
+	void verifyProvider(int providerId);
 //	
-//	void setAvailability(int providerId, boolean availability);
+	void setAvailability(int providerId, boolean availability);
 //	
-//	void deleteProvider(int providerId);
+	void deleteProvider(int providerId);
 //	
-//	void updateRating(int providerId, double rating);
+	void updateRating(int providerId, double rating);
 //	
-//	List<Provider> getAllProviders();
+	List<ProviderDTO> getAllProviders();
 }
