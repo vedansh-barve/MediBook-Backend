@@ -33,9 +33,8 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
             		 .requestMatchers("/auth/**").permitAll()
-            	      .requestMatchers("/provider/**").permitAll()
-            	      .requestMatchers("/schedule/**").permitAll()
-            	      .requestMatchers("/appointment/**").permitAll()
+            	      .requestMatchers("/provider/**", "/appointment/**", "/schedule/**").hasRole("PROVIDER")
+            	      .requestMatchers("/appointment/**").hasRole("USER")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
