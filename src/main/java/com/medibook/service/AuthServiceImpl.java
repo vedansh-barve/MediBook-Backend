@@ -43,8 +43,8 @@ public class AuthServiceImpl implements AuthService {
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         user.setPhone(request.getPhone());
-        user.setRole("USER");
-        user.setProvider("LOCAL");
+        user.setRole(request.getRole());
+        user.setProvider(request.getProvider());
         user.setIsActive(true);
 
         return userRepository.save(user);
@@ -61,7 +61,7 @@ public class AuthServiceImpl implements AuthService {
 			throw new RuntimeException("Invalid Password!");
 		}
 		String token = jwtService.generateToken(request.getEmail());
-		return new AuthResponse(token,"Login Successfully");
+		return new AuthResponse(token,"Login Successfully", user.getRole());
     }
     
     @Override
